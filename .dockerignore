@@ -1,0 +1,12 @@
+.git/
+.env.local
+var/
+vendor/
+public/bundles/
+public/assets/
+docker-compose*.yml
+docker/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

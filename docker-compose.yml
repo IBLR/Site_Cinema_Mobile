@@ -1,0 +1,69 @@
+services:
+
+  app:
+    build:
+      context: .
+      target: dev
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - .:/app
+
+    command: sh -c "[ ! -f vendor/autoload.php ] && composer install --no-interaction; docker-php-entrypoint --config /etc/frankenphp/Caddyfile"
+
+    depends_on:
+      database:
+        condition: service_healthy
+
+
+  database:
+    image: mysql:8.0
+
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+
+    ports:
+      - "3306:3306"
+
+    volumes:
+      - database_data:/var/lib/mysql
+
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+
+  phpmyadmin:
+    image: phpmyadmin
+
+    ports:
+      - "8080:80"
+
+    environment:
+      PMA_HOST: database
+      PMA_USER: ${DB_USER}
+      PMA_PASSWORD: ${DB_PASSWORD}
+
+    depends_on:
+      database:
+        condition: service_healthy
+
+
+  mailer:
+    image: axllent/mailpit
+
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+
+
+volumes:
+  database_data:
