@@ -61,6 +61,11 @@ RUN APP_SECRET=build_secret_placeholder \
     DATABASE_URL="mysql://fake:fake@127.0.0.1:3306/fake?serverVersion=8.0.32&charset=utf8mb4" \
     CLOUDINARY_URL="cloudinary://fake:fake@fake" \
     MAILER_DSN="null://null" \
+    php bin/console importmap:install \
+    && APP_SECRET=build_secret_placeholder \
+    DATABASE_URL="mysql://fake:fake@127.0.0.1:3306/fake?serverVersion=8.0.32&charset=utf8mb4" \
+    CLOUDINARY_URL="cloudinary://fake:fake@fake" \
+    MAILER_DSN="null://null" \
     php bin/console asset-map:compile \
     && APP_SECRET=build_secret_placeholder \
     DATABASE_URL="mysql://fake:fake@127.0.0.1:3306/fake?serverVersion=8.0.32&charset=utf8mb4" \
