@@ -54,12 +54,18 @@ COPY --from=vendor /app/vendor ./vendor
 
 RUN APP_SECRET=build_secret_placeholder \
     DATABASE_URL="mysql://fake:fake@127.0.0.1:3306/fake?serverVersion=8.0.32&charset=utf8mb4" \
+    CLOUDINARY_URL="cloudinary://fake:fake@fake" \
+    MAILER_DSN="null://null" \
     php bin/console assets:install public \
     && APP_SECRET=build_secret_placeholder \
     DATABASE_URL="mysql://fake:fake@127.0.0.1:3306/fake?serverVersion=8.0.32&charset=utf8mb4" \
+    CLOUDINARY_URL="cloudinary://fake:fake@fake" \
+    MAILER_DSN="null://null" \
     php bin/console asset-map:compile \
     && APP_SECRET=build_secret_placeholder \
     DATABASE_URL="mysql://fake:fake@127.0.0.1:3306/fake?serverVersion=8.0.32&charset=utf8mb4" \
+    CLOUDINARY_URL="cloudinary://fake:fake@fake" \
+    MAILER_DSN="null://null" \
     php bin/console cache:warmup --env=prod \
     && apk add --no-cache libcap \
     && setcap -r /usr/local/bin/frankenphp \
