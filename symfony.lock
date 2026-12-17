@@ -50,6 +50,9 @@
             "bin/phpunit"
         ]
     },
+    "stripe/stripe-php": {
+        "version": "v23.1.0"
+    },
     "symfony/asset-mapper": {
         "version": "7.4",
         "recipe": {

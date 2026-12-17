@@ -65,5 +65,27 @@ services:
       - "1025:1025"
 
 
+  stripe-cli:
+    image: stripe/stripe-cli:latest
+    entrypoint: /bin/sh
+    command:
+      - -c
+      - |
+        if [ -n "$$STRIPE_SECRET_KEY" ]; then
+          stripe listen --api-key "$$STRIPE_SECRET_KEY" --events checkout.session.completed,checkout.session.expired --forward-to http://app:8000/webhook/stripe
+        else
+          echo "STRIPE_SECRET_KEY missing in .env.local: Stripe webhook tunnel inactive."
+        fi
+    env_file:
+      - .env
+      - path: .env.local
+        required: false
+    depends_on:
+      - app
+
+
+
+
+
 volumes:
   database_data:
