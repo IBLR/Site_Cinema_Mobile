@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Enum\BookingStatus;
 use App\Repository\BookingRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -38,8 +39,8 @@ class Booking
     #[ORM\Column(length: 100)]
     private ?string $customerLastName = null;
 
-    #[ORM\Column(length: 20)]
-    private ?string $status = null;
+    #[ORM\Column(length: 20, enumType: BookingStatus::class)]
+    private BookingStatus $status = BookingStatus::Pending;
 
     #[ORM\Column]
     private ?int $totalAmount = null;
@@ -154,12 +155,12 @@ class Booking
         return $this;
     }
 
-    public function getStatus(): ?string
+    public function getStatus(): BookingStatus
     {
         return $this->status;
     }
 
-    public function setStatus(string $status): static
+    public function setStatus(BookingStatus $status): static
     {
         $this->status = $status;
 

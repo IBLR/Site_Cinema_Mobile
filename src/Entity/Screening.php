@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Enum\ScreeningStatus;
 use App\Repository\ScreeningRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -34,8 +35,8 @@ class Screening
     #[ORM\Column]
     private ?int $maxCapacity = null;
 
-    #[ORM\Column(length: 20, options: ['default' => 'scheduled'])]
-    private ?string $status = 'scheduled';
+    #[ORM\Column(length: 20, enumType: ScreeningStatus::class, options: ['default' => 'scheduled'])]
+    private ScreeningStatus $status = ScreeningStatus::Scheduled;
 
     /**
      * @var Collection<int, Booking>
@@ -113,12 +114,12 @@ class Screening
         return $this;
     }
 
-    public function getStatus(): ?string
+    public function getStatus(): ScreeningStatus
     {
         return $this->status;
     }
 
-    public function setStatus(string $status): static
+    public function setStatus(ScreeningStatus $status): static
     {
         $this->status = $status;
 
