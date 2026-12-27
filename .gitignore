@@ -25,3 +25,8 @@
 Thumbs.db
 .DS_Store
 ###< editor and windows OS files ###
+
+###> AI Assistant context files ###
+context.sh
+contexte_projet.txt
+###< AI Assistant context files ###

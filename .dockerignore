@@ -10,3 +10,6 @@ docker/
 .idea/
 Thumbs.db
 .DS_Store
+
+context.sh
+contexte_projet.txt
