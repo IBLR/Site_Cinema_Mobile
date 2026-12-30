@@ -81,4 +81,7 @@ EXPOSE 10000
 
 USER www-data
 
+COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 CMD ["sh", "-c", "php bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration && SERVER_NAME=:${PORT:-10000} exec docker-php-entrypoint --config /etc/frankenphp/Caddyfile"]
