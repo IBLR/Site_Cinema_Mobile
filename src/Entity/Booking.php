@@ -76,6 +76,7 @@ class Booking
     {
         $this->bookingTickets = new ArrayCollection();
         $this->bookingSnacks = new ArrayCollection();
+        $this->createdAt = new \DateTimeImmutable();
     }
 
     public function getId(): ?int
@@ -126,7 +127,7 @@ class Booking
 
     public function setCustomerEmail(string $customerEmail): static
     {
-        $this->customerEmail = $customerEmail;
+        $this->customerEmail = mb_strtolower(trim($customerEmail));
 
         return $this;
     }
