@@ -3,5 +3,102 @@
 {% block title %}Accueil — Ciné-Rétro Mobile{% endblock %}
 
 {% block body %}
-    <h1>Bienvenue sur Ciné-Rétro Mobile</h1>
+    {# Section 1 : Hero #}
+    <section aria-labelledby="hero-title">
+        <h1 id="hero-title">Le cinéma culte des années 80-90 s'installe près de chez vous</h1>
+        <p>
+            Au cœur des Yvelines, embarquez à bord de notre cinéma itinérant : projection grand écran,
+            ambiance et friandises rétro.
+        </p>
+        <div>
+            <a href="#upcoming-screenings">Voir les prochaines séances</a>
+            {# TODO : replace with <a href="{{ path('app_truck') }}">Découvrir le camion</a> #}
+            <a href="/">Découvrir le camion</a>
+        </div>
+    </section>
+
+    {# Section 2: Upcoming screenings (overview of the next 4 dates) #}
+    <section id="upcoming-screenings" aria-labelledby="upcoming-screenings-title">
+        <h2 id="upcoming-screenings-title">Prochaines séances</h2>
+
+        {% if upcomingScreenings is not empty %}
+            <div>
+                {% for screening in upcomingScreenings %}
+                    <article>
+                        <h3>{{ screening.movie.title }} ({{ screening.movie.releaseYear }})</h3>
+                        <p>Durée : {{ screening.movie.durationMinutes }} min</p>
+                        <p>
+                            <time datetime="{{ screening.dateTime|date('c') }}">
+                                {{ screening.dateTime|date('d/m/Y à H:i') }}
+                            </time>
+                        </p>
+                        <p>
+                            <strong>{{ screening.location.city }}</strong> ({{ screening.location.postalCode }})
+                        </p>
+                        <p>{{ screening.location.address }}</p>
+                        {# TODO : activate the booking link in the booking funnel step #}
+                    </article>
+                {% endfor %}
+            </div>
+
+            {# TODO : replace with <p><a href="{{ path('app_locations') }}">Voir toutes les prochaines séances</a></p> #}
+            <p><a href="/">Voir toutes les prochaines séances</a></p>
+        {% else %}
+            <p>Aucune séance programmée pour le moment. Revenez très vite !</p>
+        {% endif %}
+    </section>
+
+    {# Section 3 : Movies currently showing (preview of 3 active movies) #}
+    <section aria-labelledby="featured-movies-title">
+        <h2 id="featured-movies-title">A l'affiche</h2>
+
+        {% if featuredMovies is not empty %}
+            <div>
+                {% for movie in featuredMovies %}
+                    <article>
+                        <h3>{{ movie.title }} ({{ movie.releaseYear }})</h3>
+                        <p>
+                            {% for genre in movie.genres %}
+                                <span>{{ genre.name }}</span>{% if not loop.last %}, {% endif %}
+                            {% endfor %}
+                        </p>
+                        <p>
+                            {{ movie.durationMinutes }} min
+                        </p>
+                        <p>{{ movie.synopsis|slice(0, 140) ~ (movie.synopsis|length > 140 ? '...' : '') }}</p>
+                        {# TODO : replace with <a href="{{ path('app_movie_show', { id: movie.id }) }}">Voir la fiche du film</a> #}
+                        <a href="/">Voir la fiche du film</a>
+                    </article>
+                {% endfor %}
+            </div>
+
+            {# TODO : replace with <p><a href="{{ path('app_program') }}">Découvrir toute la programmation</a></p> #}
+            <p><a href="/">Découvrir toute la programmation</a></p>
+        {% else %}
+            <p>Aucun film à l'affiche actuellement.</p>
+        {% endif %}
+    </section>
+
+    {# Section 4 : screening experience & practical info #}
+    <section aria-labelledby="truck-teaser-title">
+        <h2 id="truck-teaser-title">L'expérience Ciné-Rétro Mobile</h2>
+        <ul>
+            <li><strong>Salle intimiste :</strong> 40 fauteuils confortables et un écran panoramique haute définition.</li>
+            <li><strong>Comptoir gourmand :</strong> Pop-corn, bonbons cultes et boissons rétro disponibles à la réservation.</li>
+            <li>
+                <strong>Proche de chez vous :</strong>
+                {% if locations is not empty %}
+                    retrouvez nos prochaines séances à
+                    {% for location in locations -%}
+                        {{ location.city }}{% if not loop.last %}, {% endif %}
+                    {%- endfor %}...
+                {% else %}
+                    de nouvelles séances seront programmées très prochainement.
+                {% endif %}
+            </li>
+        </ul>
+        {# TODO : replace with <p><a href="{{ path('app_truck') }}">En savoir plus sur le camion-cinéma</a></p> #}
+        <p><a href="/">En savoir plus sur le camion-cinéma</a></p>
+    </section>
 {% endblock %}
+

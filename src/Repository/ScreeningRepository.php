@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Repository;
 
 use App\Entity\Screening;
+use App\Enum\ScreeningStatus;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -18,28 +19,28 @@ class ScreeningRepository extends ServiceEntityRepository
         parent::__construct($registry, Screening::class);
     }
 
-//    /**
-//     * @return Screening[] Returns an array of Screening objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('s')
-//            ->andWhere('s.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('s.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
-
-//    public function findOneBySomeField($value): ?Screening
-//    {
-//        return $this->createQueryBuilder('s')
-//            ->andWhere('s.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
+    /**
+     * Finds upcoming scheduled screenings with preloaded movie and location entities.
+     *
+     * @return Screening[]
+     */
+    public function findUpcomingScreenings(int $limit = 4): array
+    {
+        return $this->createQueryBuilder('screening')
+            ->innerJoin('screening.movie', 'movie')
+            ->addSelect('movie')
+            ->innerJoin('screening.location', 'location')
+            ->addSelect('location')
+            ->andWhere('screening.status = :status')
+            ->andWhere('screening.dateTime >= :now')
+            ->andWhere('movie.isActive = :active')
+            ->andWhere('location.isActive = :active')
+            ->setParameter('status', ScreeningStatus::Scheduled)
+            ->setParameter('now', new \DateTimeImmutable())
+            ->setParameter('active', true)
+            ->orderBy('screening.dateTime', 'ASC')
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getResult();
+    }
 }
