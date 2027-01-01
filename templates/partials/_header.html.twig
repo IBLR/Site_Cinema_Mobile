@@ -1,11 +1,9 @@
 <header>
     <nav aria-label="Navigation principale">
-        {# TODO : remplacer "/" par "{{ path('app_home') }}"> #}
-        <a href="/">Ciné-Rétro Mobile</a>
+        <a href="{{ path('app_home') }}">Ciné-Rétro Mobile</a>
 
         <ul>
-            {# TODO : remplacer "/" par "{{ path('app_home') }}"> #}
-            <li><a href="/">Accueil</a></li>
+            <li><a href="{{ path('app_home') }}">Accueil</a></li>
             {# Lien vers la programmation complète à ajouter ici plus tard #}
 
             {% if app.user %}
