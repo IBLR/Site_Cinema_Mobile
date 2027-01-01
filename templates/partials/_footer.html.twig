@@ -1,0 +1,34 @@
+<footer>
+    <div>
+        <div>
+            <h3>Ciné-Rétro Mobile</h3>
+            <p>Redécouvrez les films cultes des années 80 et 90 sur grand écran près de chez vous.</p>
+        </div>
+
+        <div>
+            <h4>Liens utiles</h4>
+            <ul>
+                {# TODO : remplacer "/" par "{{ path('app_home') }}"> #}
+                <li><a href="/">Accueil</a></li>
+                {# <li><a href="{{ path('app_program') }}">Programmation</a></li> #}
+                {# <li><a href="{{ path('app_locations') }}">Prochaines séances</a></li> #}
+                {# <li><a href="{{ path('app_contact') }}">Contact</a></li> #}
+
+            </ul>
+        </div>
+
+        <div>
+            <h4>Informations légales</h4>
+            <ul>
+                {# À activer lors de la création de LegalController #}
+                <li><a href="#">Mentions légales</a></li>
+                <li><a href="#">Conditions Générales de Vente (CGV)</a></li>
+                <li><a href="#">Politique de confidentialité</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div>
+        <p>&copy; {{ 'now'|date('Y') }} Ciné-Rétro Mobile — Tous droits réservés.</p>
+    </div>
+</footer>
