@@ -1,0 +1,23 @@
+<header>
+    <nav aria-label="Navigation principale">
+        {# TODO : remplacer "/" par "{{ path('app_home') }}"> #}
+        <a href="/">Ciné-Rétro Mobile</a>
+
+        <ul>
+            {# TODO : remplacer "/" par "{{ path('app_home') }}"> #}
+            <li><a href="/">Accueil</a></li>
+            {# Lien vers la programmation complète à ajouter ici plus tard #}
+
+            {% if app.user %}
+                <li><span>Bonjour {{ app.user.firstName }}</span></li>
+                {% if is_granted('ROLE_ADMIN') %}
+                    <li><span>[Admin]</span></li>
+                {% endif %}
+                <li><a href="{{ logout_path() }}">Déconnexion</a></li>
+            {% else %}
+                <li><a href="{{ path('app_login') }}">Connexion</a></li>
+                <li><a href="{{ path('app_register') }}">Inscription</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+</header>
