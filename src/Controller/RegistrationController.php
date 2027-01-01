@@ -27,7 +27,7 @@ class RegistrationController extends AbstractController
     ): Response {
         // Redirect already authenticated users
         if ($this->getUser()) {
-            return $this->redirectToRoute('app_login'); // TODO : Replace with 'app_home' once created
+            return $this->redirectToRoute('app_home');
         }
 
         $user = new User();
