@@ -3,6 +3,66 @@
 {% block title %}Programmation — Ciné-Rétro Mobile{% endblock %}
 
 {% block body %}
-    <h1>Programmation</h1>
-    <p>{{ movies|length }} film(s) disponible(s).</p>
+    <section aria-labelledby="program-heading">
+        <header>
+            <h1 id="program-heading">Programmation</h1>
+            <p>Revivez la magie du grand écran avec les films cultes incontournables du cinéma.</p>
+        </header>
+
+        <turbo-frame id="program-results">
+            <form method="get" action="{{ path('app_program') }}" role="search">
+                <div>
+                    <label for="program-search">Rechercher un film</label>
+                    <input
+                        type="search"
+                        id="program-search"
+                        name="q"
+                        value="{{ search }}"
+                        placeholder="Titre du film..."
+                    >
+                </div>
+
+                <div>
+                    <label for="program-genre">Filtrer par genre</label>
+                    <select id="program-genre" name="genre">
+                        <option value="">Tous les genres</option>
+                        {% for genre in genres %}
+                            <option value="{{ genre.id }}" {{ selectedGenre and selectedGenre.id == genre.id ? 'selected' : '' }}>
+                                {{ genre.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <button type="submit">Filtrer</button>
+                    {% if search is not empty or selectedGenre is not null %}
+                        <a href="{{ path('app_program') }}">Réinitialiser</a>
+                    {% endif %}
+                </div>
+            </form>
+
+            {% if movies|length > 0 %}
+                {# Contextual counter #}
+                <p aria-live="polite">
+                    {% if search is not empty or selectedGenre is not null %}
+                        {{ movies|length }} film{{ movies|length > 1 ? 's' : '' }} trouvé{{ movies|length > 1 ? 's' : '' }}
+                    {% else %}
+                        {{ movies|length }} film{{ movies|length > 1 ? 's' : '' }} à l'affiche cette saison
+                    {% endif %}
+                </p>
+
+                <div>
+                    {% for movie in movies %}
+                        <twig:MovieCard :movie="movie" />
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div aria-live="polite">
+                    <p>Aucun film ne correspond à vos critères de recherche.</p>
+                    <a href="{{ path('app_program') }}">Voir toute la programmation</a>
+                </div>
+            {% endif %}
+        </turbo-frame>
+    </section>
 {% endblock %}

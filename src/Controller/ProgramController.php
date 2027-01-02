@@ -19,7 +19,8 @@ final class ProgramController extends AbstractController
         MovieRepository $movieRepository,
         GenreRepository $genreRepository,
     ): Response {
-        $genreId = $request->query->getInt('genre');
+        $genreParam = $request->query->get('genre');
+        $genreId = is_numeric($genreParam) ? (int) $genreParam : 0;
         $search = $request->query->getString('q');
 
         $selectedGenre = $genreId > 0 ? $genreRepository->find($genreId) : null;
