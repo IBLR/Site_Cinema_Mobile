@@ -1,0 +1,53 @@
+<article{{ attributes }}>
+    {# Film poster (Cloudinary or replacement visual) #}
+    <figure>
+        {% set posterUrl = this.posterUrl %}
+        {% if posterUrl %}
+            <img
+                src="{{ posterUrl }}"
+                alt="Affiche du film {{ movie.title }}"
+                loading="lazy"
+            >
+        {% else %}
+            <div role="img" aria-label="Affiche indisponible pour {{ movie.title }}">
+                <span>{{ movie.title }}</span>
+                {% if movie.releaseYear %}
+                    <span>({{ movie.releaseYear }})</span>
+                {% endif %}
+            </div>
+        {% endif %}
+    </figure>
+
+    {# Title, release year, and formatted duration #}
+    <header>
+        <h3>{{ movie.title }}</h3>
+        {% set formattedDuration = this.formattedDuration %}
+        {% if movie.releaseYear or formattedDuration %}
+            <p>
+                {% if movie.releaseYear %}<span>{{ movie.releaseYear }}</span>{% endif %}
+                {% if movie.releaseYear and formattedDuration %} &bull; {% endif %}
+                {% if formattedDuration %}<span>{{ formattedDuration }}</span>{% endif %}
+            </p>
+        {% endif %}
+    </header>
+
+    {# Badges for genres associated with the film #}
+    {% if movie.genres|length > 0 %}
+        <ul>
+            {% for genre in movie.genres %}
+                <li>{{ genre.name }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {# Excerpt from the synopsis, limited to 140 characters #}
+    {% if movie.synopsis %}
+        <p>{{ movie.synopsis|slice(0, 140) }}{% if movie.synopsis|length > 140 %}&hellip;{% endif %}</p>
+    {% endif %}
+
+    {# Link to the detailed page #}
+    <footer>
+        {# TODO: Activate the link to app_movie_show #}
+        <span>Voir la fiche et les séances</span>
+    </footer>
+</article>
